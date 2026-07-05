@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy 3RD Anniversary</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght=300;400;600&family=Poppins:wght=300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET & BASE */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background:linear-gradient(to bottom,#ffe6f2,#fff8fc);
+    font-family:Poppins, sans-serif;
+    overflow-x:hidden;
+}
+
+/* PAGE SYSTEM (SMOOTH TRANSITIONS) */
+.container, .page2, .page3 {
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px 20px;
+}
+
+.page2, .page3{
+    display:none;
+    opacity:0;
+    transform:scale(1.05);
+    transition: all 0.6s ease;
+}
+
+.show{
+    display:flex !important;
+    opacity:1 !important;
+    transform:scale(1);
+}
+
+/* PAGE 1 FADE */
+.fade-out{
+    animation: fadeOut 0.8s forwards;
+}
+
+@keyframes fadeOut{
+    to{
+        opacity:0;
+        transform:scale(0.95);
+    }
+}
+
+/* GLOBAL TYPOGRAPHY */
+h1{
+    font-family:"Parisienne", cursive;
+    font-size:78px;
+    color:#ff5d97;
+    margin-bottom:10px;
+}
+
+h2{
+    color:#ff5d97;
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    font-family:"Quicksand", sans-serif;
+    color:#888;
+    font-size:18px;
+    margin-bottom:35px;
+}
+
+.hint-text {
+    font-size: 14px;
+    color: #ff7faa;
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-family:"Quicksand", sans-serif;
+}
+
+/* HELLO KITTY GIF STYLING */
+.kitty-gif {
+    width: 100px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+/* ENVELOPE */
+.envelope{
+    width:380px;
+    max-width:80vw;
+    cursor:pointer;
+    animation:float 3s ease-in-out infinite;
+    transition:.35s;
+    filter:drop-shadow(0 10px 20px rgba(0,0,0,.18));
+}
+
+.envelope:hover{
+    transform:scale(1.05);
+    filter:
+    drop-shadow(0 0 20px #ff9ec7)
+    drop-shadow(0 12px 20px rgba(255,105,180,.45));
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+}
+
+.tap{
+    margin-top:25px;
+    font-size:20px;
+    color:#ff5d97;
+    font-weight:600;
+}
+
+/* GALLERY MENU */
+.gallery{
+    display:flex;
+    gap:50px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.card{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    cursor:pointer;
+}
+
+.card img{
+    width:320px;
+    height:320px;
+    object-fit:contain;
+    animation:floatImg 3s ease-in-out infinite;
+    transition: all 0.25s ease;
+}
+
+.card img:hover{
+    transform:scale(1.08);
+    filter:drop-shadow(0 0 28px rgba(255,105,180,0.7));
+}
+
+@keyframes floatImg{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+.label{
+    margin-top:16px;
+    font-weight:600;
+    color:#ff5d97;
+    font-size:20px;
+}
+
+/* MESSAGE SECTION STYLE */
+.message-box{
+    width:90%;
+    max-width:650px;
+    text-align:center;
+    padding:0 15px;
+    margin-bottom:20px;
+}
+
+.message-box p {
+    font-size: clamp(16px, 4.5vw, 22px);
+    line-height: 1.6;
+    color: #444;
+    font-weight: 400;
+}
+
+
+/* MESSAGE POLAROID */
+
+.message-photos{position:relative;width:360px;height:380px;margin:20px auto 35px;}
+.message-photos:before,.message-photos:after{content:"♥";position:absolute;color:#ff6fa5;font-size:22px}
+.message-photos:before{left:10px;top:40px}
+.message-photos:after{right:15px;bottom:20px}
+.message-photos .polaroid{position:absolute;width:170px;background:#fff;padding:10px 10px 50px;border-radius:6px;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.message-photos .polaroid:before{content:"";position:absolute;width:55px;height:18px;background:#ffd4e8;top:-9px;left:50%;transform:translateX(-50%) rotate(-6deg);opacity:.9}
+.message-photos img{width:100%;height:220px;object-fit:cover;border-radius:3px}
+.message-photos .left{left:30px;top:10px;transform:rotate(-9deg);z-index:2}
+.message-photos .right{right:20px;top:95px;transform:rotate(8deg);z-index:1}
+
+/* INTERACTIVE POLAROID STACK CONTAINER */
+.stack-container {
+    position: relative;
+    width: 280px;
+    height: 340px;
+    margin: 20px auto 40px auto;
+}
+
+/* Individual Stacked Polaroids */
+.polaroid-stacked {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: white;
+    padding: 12px 12px 50px 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border-radius: 12px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    transform-origin: center center;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease, opacity 0.5s ease;
+}
+
+.polaroid-stacked img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+/* Visual Depth Styles for Top 3 Cards in the Deck */
+.polaroid-stacked.card-top {
+    z-index: 3;
+    transform: translate(0, 0) rotate(var(--rot, 0deg));
+    opacity: 1;
+}
+
+.polaroid-stacked.card-mid {
+    z-index: 2;
+    transform: translate(0, 10px) scale(0.95) rotate(calc(var(--rot, 0deg) * -0.5));
+    opacity: 0.9;
+}
+
+.polaroid-stacked.card-bot {
+    z-index: 1;
+    transform: translate(0, 20px) scale(0.9) rotate(calc(var(--rot, 0deg) * 1.5));
+    opacity: 0.8;
+}
+
+.polaroid-stacked.card-hidden {
+    z-index: 0;
+    transform: translate(0, 20px) scale(0.85);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Swipe Out Animation Classes */
+.polaroid-stacked.swipe-left {
+    transform: translate(-200%, 20px) rotate(-25deg) !important;
+    opacity: 0;
+}
+
+.polaroid-stacked.swipe-right {
+    transform: translate(200%, 20px) rotate(25deg) !important;
+    opacity: 0;
+}
+
+/* CUSTOM "3rd" CONFETTI PARTICLES */
+.particle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 10;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ff5d97;
+    font-family: "Poppins", sans-serif;
+    user-select: none;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+    animation: burstParticle 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes burstParticle {
+    0% {
+        transform: translate(-50%, -50%) scale(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(var(--scale)) rotate(var(--rot));
+        opacity: 0;
+    }
+}
+
+/* BACK BUTTON */
+.back{
+    padding:10px 20px;
+    border:none;
+    background:#ff5d97;
+    color:#fff;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="container" id="page1">
+    <h1>Happy 3RD Anniversary</h1>
+    <p class="subtitle">I made something special just for you...</p>
+    <img src="file:///C:/Users/User/Downloads/16300fb6-57e1-4a16-b988-6e71d632e173.png" class="envelope" onclick="nextPage()">
+    <p class="tap">Click the Envelope!</p>
+</div>
+
+<!-- PAGE 2: MENU -->
+<div class="page2" id="page2">
+    <h2>Gifts for you baby..</h2>
+    <div class="gallery">
+        <div class="card">
+            <img onclick="goPage('message')" src="file:///C:/Users/User/Downloads/message-icon-pink-3d-render-png-removebg-preview.png">
+            <div class="label">Message</div>
+        </div>
+        <div class="card">
+            <img onclick="goPage('kitty')" src="file:///C:/Users/User/Downloads/1b0efb2e-d74f-40c9-8aa6-3b4cc9a07d88-removebg-preview.png">
+            <div class="label">Hello Kitty</div>
+        </div>
+        <div class="card">
+            <img onclick="goPage('flowers')" src="file:///C:/Users/User/Downloads/9cb6e4db1224f9174267f8b25d779c2c-removebg-preview.png">
+            <div class="label">Flowers</div>
+        </div>
+    </div>
+</div>
+
+<!-- MESSAGE PAGE -->
+<div class="page3" id="message">
+    <h2>My Message</h2>
+    
+    <div class="message-photos">
+      <div class="polaroid left"><img src="62967259-6554-424c-85d0-a75c62eaf4d9.jpg"></div>
+      <div class="polaroid right"><img src="6b011daa-a0f7-4c1e-964c-2558cc5adc95.jpg"></div>
+    </div>
+<div class="message-box">
+        <p>
+            3rd year ANNIVERSARY <br><br>
+            <strong>Happy Anniversary BABBY!</strong><br><br>
+            we’ve been growing together for 36 months napaka tagal na, at tatagal pa babby napaka sarap mabuhay na kasama ka sa hirap, gingawa. Sa taas at baba kahit anyong pagsubok natin sa buhay nalalampasan natin dahil sating dalawa
+            Mahal na mahal kita babby iloveoyuveruchhh, thankyou so much for everything babbyy kahit na nagkukulang ako sayo bilang bf mo pero ginagawa ko naman ang best ko na mahalin ka na deserve mo, sana hindi ka magsawa sakin babby iloveyouuuu. I hope mabilis lang ang panahon at makapag graduate kana agad para magkasama na tayo ulit in PSU! Goodluck sa pag aaral mo babyyyy even with/out award, the im very proud of you baby, this is your peak season kumbaga graduating now in SHS babby i hope enjoyin molang pagiging SHS mo baby sobrang nakakamiss maging bata sa totoo lang, mamimiss mo lahat ng core memories mo with your friends and eveyone! I hope you’re doing well dont pressure yourself! #nopressurejustchilllikeavillian iloveyouuu babbyyy enjoy your life, love everyone else! and trust with GOD, ILOVEYOU BABBY 
+        </p>
+    </div>
+    <button class="back" onclick="goPage('page2')">Back</button>
+</div>
+
+<!-- HELLO KITTY PAGE -->
+<div class="page3" id="kitty">
+    <h2>3rd year anniversary baby</h2>
+    
+    <img class="kitty-gif" src="file:///C:/Users/User/Downloads/giphy.gif" alt="Hello Kitty GIF">
+    
+    <p class="hint-text">Tap the photo to see the next memory!</p>
+
+    <div class="stack-container" id="photo-deck">
+        <!-- 45 Photo Cards Stacked on Top of Each Other -->
+        <div class="polaroid-stacked" style="--rot: -3deg;"><img src="file:///C:/Users/User/Downloads/e697e449-8ce6-434b-9142-8989c1427abd.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 4deg;"><img src="file:///C:/Users/User/Downloads/1d822291-5e0b-4d13-ae60-0e50c189822c.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: -2deg;"><img src="file:///C:/Users/User/Downloads/9a344974-c06b-488f-a68b-52df537c7c61.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 5deg;"><img src="file:///C:/Users/User/Downloads/05dba8c9-e257-4a75-941a-da51eeebeb38.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: -4deg;"><img src="file:///C:/Users/User/Downloads/9e0f2229-e3ee-401e-9180-2f20e9de1c08.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 2deg;"><img src="file:///C:/Users/User/Downloads/6b82699f-fd8a-4336-b94b-4d3c4ed70871.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: -5deg;"><img src="file:///C:/Users/User/Downloads/31ffb48b-38bd-48fb-aedd-e89bec9bd8a2.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 3deg;"><img src="file:///C:/Users/User/Downloads/ff18104c-32f4-4a3b-aa6e-983509634253.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: -1deg;"><img src="file:///C:/Users/User/Downloads/129e3f04-98e0-410e-82db-fc0139e0995b.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 4deg;"><img src="file:///C:/Users/User/Downloads/032a3955-e00e-4ebd-938c-859fb3b4c075.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: -3deg;"><img src="file:///C:/Users/User/Downloads/1f3c1524-156e-4e2d-8a5a-4f43c2b697cf.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 5deg;"><img src="file:///C:/Users/User/Downloads/41aef6a8-23aa-44e5-8a0d-294141530ab3.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: -2deg;"><img src="file:///C:/Users/User/Downloads/1f07e098-09ad-4797-8604-20f1757cb55f.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 3deg;"><img src="file:///C:/Users/User/Downloads/3f0d6f25-3834-4f33-a65f-cad7f9dc0f6c.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: -4deg;"><img src="file:///C:/Users/User/Downloads/e194324f-aa57-4917-8506-ce48c86beb78.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 1deg;"><img src="file:///C:/Users/User/Downloads/5e036e70-daf0-4e94-80d6-07d1c7e3453e.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: -5deg;"><img src="file:///C:/Users/User/Downloads/17f3fdb1-426a-4452-a441-924a03f64679.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 4deg;"><img src="file:///C:/Users/User/Downloads/bb099339-6985-4606-a755-9aca8a7fc103.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: -2deg;"><img src="file:///C:/Users/User/Downloads/0c620b42-1d5a-4a71-89af-6f4342b37e11.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 3deg;"><img src="file:///C:/Users/User/Downloads/3b187633-a273-471b-8f21-8b49aa5ad61f.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: -3deg;"><img src="file:///C:/Users/User/Downloads/a5018fd1-95a6-4b64-bcde-a065698960f1.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 4deg;"><img src="file:///C:/Users/User/Downloads/1463f126-c74c-4577-88c6-a41a0ba21875.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: -2deg;"><img src="file:///C:/Users/User/Downloads/a29a9317-3b03-4bfb-8005-31d6f9f92c89.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 5deg;"><img src="file:///C:/Users/User/Downloads/72fce988-176f-43e4-ae70-ec0fea0db22b.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: -4deg;"><img src="file:///C:/Users/User/Downloads/a8644445-230e-4ae0-ade7-847aaa64d4bb.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 2deg;"><img src="file:///C:/Users/User/Downloads/a14beaa9-862d-495b-8f62-20b4e1650be8.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: -5deg;"><img src="file:///C:/Users/User/Downloads/757ad8f1-95af-4c43-852c-a4d86db376ff.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 3deg;"><img src="file:///C:/Users/User/Downloads/aea746ad-5b6b-41b9-92f8-10d6b8b1857b.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: -1deg;"><img src="file:///C:/Users/User/Downloads/ed1260ad-2364-45ff-9f12-4b99b0d7c6dc.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 4deg;"><img src="file:///C:/Users/User/Downloads/49681c62-b38e-47a1-b667-78788ddae9b9.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: -3deg;"><img src="file:///C:/Users/User/Downloads/cfb1ccd2-418f-4aea-bd95-ed120c835b57.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 5deg;"><img src="file:///C:/Users/User/Downloads/ddc34a58-9f30-4a96-a463-ce7d2cee77cf.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: -2deg;"><img src="file:///C:/Users/User/Downloads/170daa11-1273-4db9-badc-82c83a83be89.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 3deg;"><img src="file:///C:/Users/User/Downloads/e08c87da-83fc-44d8-b051-40bc2ffa40ff.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: -4deg;"><img src="file:///C:/Users/User/Downloads/91183a50-f39c-4f11-adba-18d83a3ac8b2.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 1deg;"><img src="file:///C:/Users/User/Downloads/e76751f1-010a-4c39-9818-dbb92284e069.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: -5deg;"><img src="file:///C:/Users/User/Downloads/88ab28aa-c915-44f0-933d-296bff1ce336.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 4deg;"><img src="file:///C:/Users/User/Downloads/6dc86120-e6a1-4aca-8125-41d99b709edd.jpg"></div>
+        <div class="polaroid-stacked" style="--rot: 
+
+    <button class="back" onclick="goPage('page2')">Back</button>
+</div>
+
+<!-- FLOWERS PAGE -->
+<div class="page3" id="flowers">
+    <h2>Flowers</h2>
+    <img class="photo-frame" style="position:static; width:200px; height:200px; margin-bottom:20px;" src="file:///C:/Users/User/Downloads/9cb6e4db1224f9174267f8b25d779c2c-removebg-preview.png">
+    <div class="message-box">
+        <p>I’d give you flowers every day</p>
+    </div>
+    <button class="back" onclick="goPage('page2')">Back</button>
+</div>
+
+<script>
+/* PAGE 1 TRANSITION */
+function nextPage(){
+    document.getElementById("page1").classList.add("fade-out");
+    setTimeout(()=>{
+        document.getElementById("page1").style.display = "none";
+        document.getElementById("page2").classList.add("show");
+    },800);
+}
+
+/* NAVIGATION */
+function goPage(pageId){
+    document.querySelectorAll(".page2, .page3").forEach(p=>{
+        p.classList.remove("show");
+        p.style.display = "none";
+    });
+
+    let target = document.getElementById(pageId);
+    target.style.display = "flex";
+
+    window.scrollTo(0, 0); 
+
+    setTimeout(()=>{
+        target.classList.add("show");
+        if(pageId === 'kitty') {
+            initializeStack();
+        }
+    },50);
+}
+
+/* DECK STACK ENGINE ALGORITHM WITH "3rd" TEXT CONFETTI POP */
+let cards = [];
+let isAnimating = false;
+// Array of colors for the text particles to make it colorful
+const textColors = ['#ff5d97', '#ff2a74', '#ff8bb4', '#ffccd5', '#e02460'];
+
+function initializeStack() {
+    const deck = document.getElementById('photo-deck');
+    cards = Array.from(deck.getElementsByClassName('polaroid-stacked'));
+    
+    cards.forEach((card, index) => {
+        card.className = 'polaroid-stacked'; 
+        card.onclick = null; 
+        
+        if (index === 0) card.classList.add('card-top');
+        else if (index === 1) card.classList.add('card-mid');
+        else if (index === 2) card.classList.add('card-bot');
+        else card.classList.add('card-hidden');
+
+        card.onclick = function(e) {
+            if (card.classList.contains('card-top')) {
+                createBurst(e);
+                cycleCard();
+            }
+        };
+    });
+}
+
+function createBurst(e) {
+    const deck = document.getElementById('photo-deck');
+    const rect = deck.getBoundingClientRect();
+    
+    const clientX = e.clientX || (rect.left + rect.width / 2);
+    const clientY = e.clientY || (rect.top + rect.height / 2);
+    
+    const burstX = clientX - rect.left;
+    const burstY = clientY - rect.top;
+
+    // Spawns 12 "3rd" floating particle text objects
+    for (let i = 0; i < 12; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.innerText = '3rd';
+        p.style.left = `${burstX}px`;
+        p.style.top = `${burstY}px`;
+        p.style.color = textColors[Math.floor(Math.random() * textColors.length)];
+
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = 70 + Math.random() * 100; 
+        const tx = Math.cos(angle) * velocity;
+        const ty = Math.sin(angle) * velocity - 25;
+
+        p.style.setProperty('--tx', `${tx}px`);
+        p.style.setProperty('--ty', `${ty}px`);
+        p.style.setProperty('--scale', 0.6 + Math.random() * 0.8);
+        p.style.setProperty('--rot', `${-120 + Math.random() * 240}deg`);
+
+        deck.appendChild(p);
+        setTimeout(() => p.remove(), 700);
+    }
+}
+
+function cycleCard() {
+    if (isAnimating || cards.length < 2) return;
+    isAnimating = true;
+
+    const currentTop = cards[0];
+    const directionClass = Math.random() > 0.5 ? 'swipe-right' : 'swipe-left';
+    currentTop.classList.add(directionClass);
+
+    setTimeout(() => {
+        currentTop.classList.remove(directionClass, 'card-top');
+        currentTop.classList.add('card-hidden');
+        
+        const shiftedCard = cards.shift();
+        cards.push(shiftedCard);
+
+        cards.forEach((card, index) => {
+            card.className = 'polaroid-stacked';
+            card.onclick = null;
+            
+            if (index === 0) {
+                card.classList.add('card-top');
+                card.onclick = function(e) { 
+                    createBurst(e);
+                    cycleCard(); 
+                };
+            } else if (index === 1) {
+                card.classList.add('card-mid');
+            } else if (index === 2) {
+                card.classList.add('card-bot');
+            } else {
+                card.classList.add('card-hidden');
+            }
+        });
+
+        isAnimating = false;
+    }, 500);
+}
+</script>
+
+</body>
+</html>
